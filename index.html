@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive DSA Learning Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <h2>DSA Portal</h2>
+            <nav>
+                <button class="nav-btn active" onclick="switchDS('array', this)">Array</button>
+                <button class="nav-btn" onclick="switchDS('linkedlist', this)">Linked List</button>
+                <button class="nav-btn" onclick="switchDS('stack', this)">Stack (LIFO)</button>
+                <button class="nav-btn" onclick="switchDS('queue', this)">Queue (FIFO)</button>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header>
+                <h1 id="ds-title">Array Visualization</h1>
+                <p id="ds-description">An ordered collection of elements identified by index or key.</p>
+            </header>
+
+            <section class="control-panel">
+                <div class="input-group">
+                    <input type="number" id="element-input" placeholder="Value (e.g. 42)" min="1" max="999">
+                    <input type="number" id="index-input" placeholder="Index (Array only)" min="0">
+                </div>
+                <div class="button-group">
+                    <button id="btn-primary" onclick="handlePrimaryAction()" class="btn btn-insert">Insert</button>
+                    <button id="btn-secondary" onclick="handleSecondaryAction()" class="btn btn-delete">Delete</button>
+                    <button id="btn-search" onclick="handleSearchAction()" class="btn btn-search">Search</button>
+                </div>
+            </section>
+
+            <section class="visualizer-container">
+                <div id="visualizer-canvas" class="canvas array-layout"></div>
+            </section>
+
+            <section class="explanation-panel">
+                <h3>Execution Log & Step-by-Step Explanation</h3>
+                <p id="operation-explanation">Select a data structure and perform an operation above to see a detailed structural breakdown here.</p>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
